@@ -8,19 +8,28 @@ This file is for the AI tool Matt DiFiore uses to edit www.difiorebuilders.com. 
 - Keep each change small: one request, one commit, with a plain-English commit message ("Update roofing page intro").
 
 ## Where the content lives
+Most editable text is in `content/*.json` (the same files the /admin editor changes). Edit these first.
+
 | What | File |
 |---|---|
-| Home page hero headline and buttons | `src/components/Hero.tsx` |
-| Home page service bands (titles, taglines, photos) | `src/components/Services.tsx` (`BANDS` list) |
+| Home page top: headline, quote, buttons | `content/home-hero.json` |
+| Home page service sections (titles, tags, bullets, photos) | `content/home-services.json` |
+| Before & After gallery | `content/before-after.json` |
+| Our Projects page cards | `content/projects.json` |
+| FAQ (use `{{phone}}` / `{{charlottePhone}}` for phone numbers) | `content/faq.json` |
+| Phone numbers and address | `content/business.json` (needs Revvit's OK) |
+
+Not in content files yet (edit the visible text only, leave the code around it as is):
+
+| What | File |
+|---|---|
 | Service pages | `src/app/services/<service>/page.tsx` |
 | Our Story | `src/app/our-story/page.tsx` |
-| Past Projects / Before & After | `src/app/our-projects/page.tsx`, `src/components/before-after/` |
-| FAQ | `src/app/faq/page.tsx` |
 | Town pages (service areas) | `src/lib/seo/localPages.ts` |
 | Blog posts | `src/app/blog/<slug>/page.tsx`, listed in `src/lib/blogPosts.ts` |
-| Photos | `public/` (reference them as `/file-name.jpg`) |
+| Photos | upload to `public/uploads/` and reference them as `/uploads/file-name.jpg` |
 
-Change only the visible text, photo file names and alt text inside these files. Keep the surrounding code exactly as it is.
+Keep JSON valid: same keys, double quotes, no trailing commas.
 
 ## Do not touch
 - Layout, styling and class names, `src/app/layout.tsx`, `src/middleware.ts`
