@@ -1,8 +1,14 @@
 'use client';
 
+import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { servicesIntroDefaults } from "@/lib/home-sections";
 
-export default function ServicesIntro() {
+
+export default function ServicesIntro({
+  heading = servicesIntroDefaults.heading,
+  text = servicesIntroDefaults.text,
+}: { heading?: ReactNode; text?: ReactNode } = {}) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -19,10 +25,10 @@ export default function ServicesIntro() {
         viewport={{ once: true, amount: 0.3 }}
       >
         <h2 className="font-serif text-[clamp(32px,4vw,60px)] font-extrabold leading-tight tracking-tight">
-          Our Services — Built on Experience Since 2003
+          {heading}
         </h2>
         <p className="mt-4 text-[17px] max-w-3xl mx-auto opacity-90">
-          From roofs to renovations, additions to new builds — we’ve got you covered.
+          {text}
         </p>
       </motion.div>
     </section>

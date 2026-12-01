@@ -7,7 +7,7 @@ import Image from "next/image";
 import { homeServices } from "@/lib/content";
 
 /* ---------- DATA: your filenames in /public ---------- */
-type Band = {
+export type Band = {
   id: string;
   title: string;
   tagline: string[];
@@ -158,14 +158,14 @@ function ServiceBand({
 }
 
 /* ---------- PUBLIC COMPONENT ---------- */
-export default function Services() {
+export default function Services({ bands = BANDS }: { bands?: Band[] } = {}) {
   const prefersReducedMotion = useReducedMotion() ?? false;
 
   return (
     <section aria-label="Services" className="relative space-y-16 md:space-y-24">
-      {BANDS.map((b, index) => (
+      {bands.map((b, index) => (
         <ServiceBand
-          key={b.id}
+          key={b.id || index}
           data={b}
           index={index}
           prefersReducedMotion={prefersReducedMotion}
