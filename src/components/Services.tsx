@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { homeServices } from "@/lib/content";
 
 /* ---------- DATA: your filenames in /public ---------- */
 type Band = {
@@ -18,78 +19,7 @@ type Band = {
 };
 
 
-const BANDS: Band[] = [
-  {
-    id: "roofing-siding",
-    title: "Roofing & Siding",
-    tagline: ["Asphalt • Metal", "Vinyl • Fiber Cement", "Repairs & Replacements"],
-    desc: "Weather-tight systems, clean lines, and long-term performance.",
-    features: [
-      "Full tear-offs & re-roofs",
-      "Premium underlayments & flashing",
-      "Color-matched trim & accessories",
-    ],
-    bg: [
-      { src: "/difiore-services-showcase-3style-roof.webp", alt: "Asphalt shingle, standing-seam metal and cedar shake roofing side by side" },
-      { src: "/difiore-services-showcase-roofing-gutter.webp", alt: "Asphalt shingle roof edge with a white gutter and gutter guard" },
-    ],
-    ctaPrimary: { href: "/project-calculator", label: "Get a Quote" },
-    ctaSecondary: { href: "/services/roofing-siding", label: "Learn More" },
-  },
-  {
-    id: "additions",
-    title: "Additions & Basements",
-    tagline: ["Design–Build", "Permit Ready", "Seamless Tie-ins"],
-    desc: "New space that looks like it was always part of your home.",
-    features: [
-      "Primary suites & sunrooms",
-      "Garage & dormer expansions",
-      "Foundations to finishes",
-    ],
-    bg: [
-      { src: "/difiore-services-showcase-additions-playroom1.webp", alt: "Finished basement playroom with recessed lighting and hardwood floors" },
-      { src: "/difiore-services-showcase-additions-familyroom-1.webp", alt: "Finished basement family room with blue walls, hardwood floors and a wet bar" },
-      { src: "/difiore-services-showcase-addition-showcase.jpeg", alt: "Second-story addition framed and wrapped in house wrap above a ranch home" },
-      { src: "/difiore-os-after-bl.jpeg", alt: "Backyard in-ground pool with a concrete patio and deck stairs" },
-    ],
-    ctaPrimary: { href: "/project-calculator", label: "Plan My Addition" },
-    ctaSecondary: { href: "/services/additions-basements", label: "Learn More" },
-  },
-  {
-    id: "kitchens-renovations",
-    title: "Kitchens & Renovations",
-    tagline: ["Cabinetry", "Tile & Stone", "Lighting"],
-    desc: "Smart layouts, durable materials, and beautiful details.",
-    features: [
-      "Custom kitchens & baths",
-      "Flooring, trim & built-ins",
-      "Mechanical & electrical updates",
-    ],
-    bg: [
-      { src: "/difiore-services-showcase-kitchen-whole.webp", alt: "Remodeled kitchen with white shaker cabinets, a granite island and double wall ovens" },
-      { src: "/difiore-services-showcase-kitchen-closeup.webp", alt: "Granite countertop close-up with tile backsplash and stainless range hood" },
-    ],
-    ctaPrimary: { href: "/project-calculator", label: "Start My Remodel" },
-    ctaSecondary: { href: "/services/kitchens-bathrooms", label: "Learn More" },
-  },
-  {
-    id: "new-builds-gc",
-    title: "New Builds & General Construction",
-    tagline: ["Ground-Up", "Structural", "Sitework"],
-    desc: "From plans to punch list — a streamlined, accountable process.",
-    features: [
-      "Framing & envelopes",
-      "Energy-smart assemblies",
-      "Project management & scheduling",
-    ],
-    bg: [
-      { src: "/difiore-services-showcase-roofing-materials-.webp", alt: "Clay tile, metal, slate-style and asphalt shingle roofing materials side by side" },
-      { src: "/difiore-services-showcase-3style-roof.webp", alt: "Asphalt shingle, standing-seam metal and cedar shake roofing side by side" },
-    ],
-    ctaPrimary: { href: "/project-calculator", label: "Price My Build" },
-    ctaSecondary: { href: "/services/new-builds-gc", label: "Learn More" },
-  },
-];
+const BANDS: Band[] = homeServices.bands;
 
 /* ---------- ONE BAND (bottom-anchored card + rotating bg) ---------- */
 function ServiceBand({

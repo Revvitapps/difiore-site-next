@@ -1,0 +1,32 @@
+{
+  "projects": [
+    {
+      "title": "Roofing & Siding Upgrades",
+      "challenge": "Aging exterior systems with recurring weather-related issues.",
+      "scope": "Tear-off, envelope details, siding replacement, and trim coordination.",
+      "result": "Improved weather protection and cleaner curb appeal with one coordinated crew.",
+      "href": "/services/roofing-siding"
+    },
+    {
+      "title": "Kitchen & Bathroom Remodels",
+      "challenge": "Outdated layouts and low-function spaces.",
+      "scope": "Design-forward planning, utility upgrades, finishes, and fixture installation.",
+      "result": "Daily-use spaces that feel modern, functional, and easier to maintain.",
+      "href": "/services/kitchens-bathrooms"
+    },
+    {
+      "title": "Additions & Basement Build-Outs",
+      "challenge": "Families needing more usable square footage without relocating.",
+      "scope": "Structural planning, framing, utility integration, and finished interiors.",
+      "result": "New livable space that blends with the existing home.",
+      "href": "/services/additions-basements"
+    },
+    {
+      "title": "New Builds & General Construction",
+      "challenge": "Complex schedules, inspections, and trade coordination.",
+      "scope": "Project management from envelope and framing through final punch list.",
+      "result": "Clear communication, predictable sequencing, and quality control through completion.",
+      "href": "/services/new-builds-gc"
+    }
+  ]
+}

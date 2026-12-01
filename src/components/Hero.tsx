@@ -5,9 +5,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { heroBackground } from "@/lib/theme";
 import TrustedBadges from "@/components/TrustedBadges";
+import { business, hero } from "@/lib/content";
+
+const BUTTON_STYLES: Record<string, string> = {
+  primary: "rounded-md bg-amber-500 px-5 py-2.5 text-[15px] font-semibold text-zinc-900 shadow hover:bg-amber-400",
+  outline: "rounded-md border border-white/55 bg-black/20 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-white/10",
+};
+
+/** Split the quote so its second half can wrap as a unit on phones. */
+function splitQuote(quote: string): [string, string] {
+  const words = quote.split(" ");
+  const cut = Math.max(1, words.length - 4);
+  return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+}
 
 export default function Hero() {
   const heroBg = heroBackground;
+  const [quoteStart, quoteEnd] = splitQuote(hero.quote);
 
   return (
     <section
@@ -39,8 +53,8 @@ export default function Hero() {
 
       <div className="absolute top-[5vh] right-[4%] md:right-[3%] lg:right-[5%] z-10 text-right">
         <span className="block max-w-[260px] text-[clamp(16px,3.2vw,28px)] font-semibold leading-snug text-white drop-shadow-[0_4px_16px_rgba(0,0,0,.45)] md:max-w-none md:whitespace-nowrap">
-          “Quality work from the{" "}
-          <span className="block whitespace-nowrap sm:inline">foundation to the roof”</span>
+          “{quoteStart}{" "}
+          <span className="block whitespace-nowrap sm:inline">{quoteEnd}”</span>
         </span>
       </div>
 
@@ -51,38 +65,29 @@ export default function Hero() {
               Remodeling &amp; Roofing in Chadds Ford, PA
             </h1>
             <p className="font-serif text-[clamp(40px,6vw,72px)] font-black leading-[1.04] tracking-tight text-white drop-shadow-[0_3px_12px_rgba(0,0,0,.45)]">
-              The DiFiore Difference
+              {hero.headline}
             </p>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4 sm:mt-12 sm:gap-5">
-              <Link
-                href="/project-calculator"
-                className="rounded-md bg-amber-500 px-5 py-2.5 text-[15px] font-semibold text-zinc-900 shadow hover:bg-amber-400"
-              >
-                Project Calculator
-              </Link>
-              <Link
-                href="/contact"
-                className="rounded-md border border-white/55 bg-black/20 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-white/10"
-              >
-                Get a Quote
-              </Link>
-              <Link
-                href="/before-and-after"
-                className="rounded-md border border-white/55 bg-black/20 px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-white/10"
-              >
-                See Projects
-              </Link>
+              {hero.buttons.map((button) => (
+                <Link
+                  key={button.href + button.label}
+                  href={button.href}
+                  className={BUTTON_STYLES[button.style] ?? BUTTON_STYLES.outline}
+                >
+                  {button.label}
+                </Link>
+              ))}
             </div>
 
             <a
-              href="tel:+16103585433"
+              href={`tel:${business.phoneE164}`}
               className="mt-8 inline-flex items-center justify-center gap-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-amber-300/90 hover:text-amber-300 sm:mt-9 sm:text-[14px]"
             >
-              Call now (610) 358-5433
+              Call now {business.phoneDisplay}
             </a>
             <p className="mt-5 mx-auto max-w-[680px] text-[17px] font-bold leading-relaxed text-white/90 sm:text-[20px]">
-              Plan your next project in minutes.
+              {hero.subline}
             </p>
             <TrustedBadges compact className="pt-12" />
           </div>
