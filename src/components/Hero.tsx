@@ -37,8 +37,9 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="absolute top-[5vh] right-[4%] md:right-[3%] lg:right-[5%] z-10 text-right">
-        <span className="block max-w-[260px] text-[clamp(16px,3.2vw,28px)] font-semibold leading-snug text-white drop-shadow-[0_4px_16px_rgba(0,0,0,.45)] md:max-w-none md:whitespace-nowrap">
+      {/* Phones: the quote sits in the flow above the headline so it can't overlap the H1. */}
+      <div className="relative z-10 px-6 pt-[4vh] text-center sm:absolute sm:top-[5vh] sm:right-[4%] sm:px-0 sm:pt-0 sm:text-right md:right-[3%] lg:right-[5%]">
+        <span className="mx-auto block max-w-[260px] sm:mx-0 text-[clamp(16px,3.2vw,28px)] font-semibold leading-snug text-white drop-shadow-[0_4px_16px_rgba(0,0,0,.45)] md:max-w-none md:whitespace-nowrap">
           “Quality work from the{" "}
           <span className="block whitespace-nowrap sm:inline">foundation to the roof”</span>
         </span>
