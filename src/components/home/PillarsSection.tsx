@@ -1,30 +1,8 @@
 'use client';
 
 import { motion, useReducedMotion } from "framer-motion";
+import { defaultPillars, type Pillar } from "@/lib/home-sections";
 
-type Pillar = {
-  ico: string;
-  title: string;
-  blurb: string;
-};
-
-const pillars: Pillar[] = [
-  {
-    ico: "🛡️",
-    title: "Integrity",
-    blurb: "Honest estimates, transparent communication, workmanship we stand behind.",
-  },
-  {
-    ico: "💡",
-    title: "Innovation",
-    blurb: "Modern materials & smart detailing that elevate performance and style.",
-  },
-  {
-    ico: "🏠",
-    title: "Impact",
-    blurb: "Spaces that improve daily life and add lasting value to your home.",
-  },
-];
 
 const configs = [
   { initial: { opacity: 0, x: -120, y: 60 }, delay: 0 },
@@ -32,7 +10,7 @@ const configs = [
   { initial: { opacity: 0, x: 120, y: 60 }, delay: 0.24 },
 ];
 
-export default function PillarsSection() {
+export default function PillarsSection({ pillars = defaultPillars }: { pillars?: Pillar[] } = {}) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -43,7 +21,7 @@ export default function PillarsSection() {
 
           return (
             <motion.article
-              key={pillar.title}
+              key={index}
               initial={prefersReducedMotion ? false : config.initial}
               whileInView={prefersReducedMotion ? {} : { opacity: 1, x: 0, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}

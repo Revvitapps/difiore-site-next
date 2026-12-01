@@ -1,5 +1,7 @@
 // Editable site content. These JSON files are what the /admin editor (Decap CMS) and
 // Matt's AI assistant change; components import from here instead of hard-coding text.
+// The homepage uses them as its starting content; once Matt publishes from /edit, the
+// homepage is read from the page editor instead (src/site-editor).
 import business from "../../content/business.json";
 import hero from "../../content/home-hero.json";
 import homeServices from "../../content/home-services.json";
