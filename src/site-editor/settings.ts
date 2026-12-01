@@ -5,7 +5,8 @@
 export const editorSettings = {
   siteName: "DiFiore Builders",
   /** Shown in sign-in emails. */
-  fromEmail: process.env.EDITOR_FROM_EMAIL || "DiFiore Builders <no-reply@difiorebuilders.com>",
+  fromEmail:
+    process.env.EDITOR_FROM_EMAIL || process.env.ESTIMATOR_FROM_EMAIL || "DiFiore Builders <no-reply@difiorebuilders.com>",
   /** Cookie name; unique per site so two Revvit sites on one machine don't collide. */
   cookie: "difiore-editor",
   /** Pages the editor manages, keyed by the id used in storage. */

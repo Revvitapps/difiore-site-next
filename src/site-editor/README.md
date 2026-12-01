@@ -29,7 +29,7 @@ Dependencies: `@puckeditor/core`, `@vercel/blob`. Add `*.public.blob.vercel-stor
 |---|---|
 | `BLOB_READ_WRITE_TOKEN` | Added automatically when you connect a Blob store to the project (Storage tab). Without it, `/edit` works in preview-only mode. |
 | `EDITOR_EMAILS` | Comma-separated emails allowed to edit. Remove an email to end that person's access at once. |
-| `EDITOR_SECRET` | Long random string used to sign links and sessions. Changing it signs everyone out. |
+| `EDITOR_SECRET` | Optional. Signs links and sessions. When unset, a key derived from `BLOB_READ_WRITE_TOKEN` is used. Changing either signs everyone out. |
 | `RESEND_API_KEY` | Sends the sign-in emails. `EDITOR_FROM_EMAIL` overrides the from-address. |
 
 Local dev without Blob writes publishes to `./.content/` (git-ignored).

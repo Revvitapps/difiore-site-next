@@ -1,18 +1,23 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { editorSettings } from "./settings";
 
 /**
  * Passwordless sign-in for the page editor. An allowed person enters their email, gets a
  * one-time link, and the link sets a signed session cookie. No database: links and sessions
- * are HMAC-signed with EDITOR_SECRET, and who may edit is the EDITOR_EMAILS env list.
+ * are HMAC-signed, and who may edit is the EDITOR_EMAILS env list.
+ *
+ * The signing key is EDITOR_SECRET when set. Otherwise it is derived from the Blob store's
+ * token, which Vercel generates and nobody types in; rotating that token signs everyone out.
  */
 
 const LINK_MINUTES = 20;
 const SESSION_DAYS = 30;
 
 function secret(): string | null {
-  return process.env.EDITOR_SECRET || null;
+  if (process.env.EDITOR_SECRET) return process.env.EDITOR_SECRET;
+  const blob = process.env.BLOB_READ_WRITE_TOKEN;
+  return blob ? createHash("sha256").update(`site-editor-session:${blob}`).digest("hex") : null;
 }
 
 export function editorEmails(): string[] {
@@ -34,7 +39,7 @@ type Payload = { email: string; exp: number; kind: "link" | "session" };
 
 function sign(payload: Payload): string {
   const key = secret();
-  if (!key) throw new Error("EDITOR_SECRET is not set");
+  if (!key) throw new Error("No signing key: set EDITOR_SECRET or connect a Blob store");
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const mac = createHmac("sha256", key).update(body).digest("base64url");
   return `${body}.${mac}`;
