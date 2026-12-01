@@ -8,11 +8,9 @@ const nextConfig = {
       { source: "/services/roofing", destination: "/services/roofing-siding", permanent: true },
       { source: "/services/additions", destination: "/services/additions-basements", permanent: true },
       { source: "/services/new-builds", destination: "/services/new-builds-gc", permanent: true },
+      // The old Decap editor lived at /admin; the page editor is at /edit.
+      { source: "/admin", destination: "/edit", permanent: false },
     ];
-  },
-  async rewrites() {
-    // Decap CMS site editor lives in public/admin; serve it at /admin.
-    return [{ source: "/admin", destination: "/admin/index.html" }];
   },
   async headers() {
     // The production deployment is also reachable at *.vercel.app; keep those copies out of search.
