@@ -10,6 +10,10 @@ const nextConfig = {
       { source: "/services/new-builds", destination: "/services/new-builds-gc", permanent: true },
     ];
   },
+  async rewrites() {
+    // Decap CMS site editor lives in public/admin; serve it at /admin.
+    return [{ source: "/admin", destination: "/admin/index.html" }];
+  },
   async headers() {
     // The production deployment is also reachable at *.vercel.app; keep those copies out of search.
     return [

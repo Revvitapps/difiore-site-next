@@ -1,0 +1,22 @@
+{
+  "headline": "The DiFiore Difference",
+  "quote": "Quality work from the foundation to the roof",
+  "subline": "Plan your next project in minutes.",
+  "buttons": [
+    {
+      "label": "Project Calculator",
+      "href": "/project-calculator",
+      "style": "primary"
+    },
+    {
+      "label": "Get a Quote",
+      "href": "/contact",
+      "style": "outline"
+    },
+    {
+      "label": "See Projects",
+      "href": "/before-and-after",
+      "style": "outline"
+    }
+  ]
+}

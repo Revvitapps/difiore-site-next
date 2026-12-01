@@ -1,0 +1,134 @@
+{
+  "sections": [
+    {
+      "heading": "About DiFiore Builders",
+      "faqs": [
+        {
+          "question": "Is DiFiore Builders licensed and insured?",
+          "answer": "Yes. DiFiore Builders Inc. is a licensed and insured general contractor.",
+          "detail": "That includes North Carolina, where we work in Concord, Kannapolis and the greater Charlotte area."
+        },
+        {
+          "question": "How long has DiFiore Builders been in business?",
+          "answer": "DiFiore Builders has served homeowners since 2003.",
+          "detail": "It is family-owned (Matt DiFiore is a third-generation general contractor) and has grown on repeat customers and referrals.",
+          "links": [
+            {
+              "href": "/our-story",
+              "label": "Read our story"
+            }
+          ]
+        },
+        {
+          "question": "Is DiFiore Builders a family-owned company?",
+          "answer": "Yes. DiFiore Builders is family-owned and run as a small, local team.",
+          "detail": "Working with a small, local team means personal service and attention to detail."
+        }
+      ]
+    },
+    {
+      "heading": "Services and service areas",
+      "faqs": [
+        {
+          "question": "What services does DiFiore Builders offer?",
+          "answer": "DiFiore Builders is a full-service general contractor for roofing and siding, kitchen and bathroom remodeling, home additions, basement finishing, decks, and new builds and general construction.",
+          "detail": "One team manages the project from the estimate through the final walkthrough.",
+          "links": [
+            {
+              "href": "/services",
+              "label": "All services"
+            },
+            {
+              "href": "/our-projects",
+              "label": "Past projects"
+            }
+          ]
+        },
+        {
+          "question": "What areas does DiFiore Builders serve?",
+          "answer": "DiFiore Builders serves southeastern Pennsylvania and Wilmington, Delaware from its base in Chadds Ford, PA, and also works in the Charlotte, NC area.",
+          "detail": "In Pennsylvania and Delaware that means Chadds Ford, Glen Mills, West Chester and Wilmington, plus Garnet Valley, Kennett Township, Concord, East and West Marlborough, Pocopson, West Goshen and London Grove.",
+          "links": [
+            {
+              "href": "/service-areas",
+              "label": "Pennsylvania and Delaware service areas"
+            }
+          ]
+        },
+        {
+          "question": "Do you work in the Charlotte, NC area?",
+          "answer": "Yes. DiFiore Builders works in Concord, Kannapolis and the greater Charlotte area, and the owner is now based in Kannapolis.",
+          "detail": "Cabarrus County work includes Harrisburg, Landis, China Grove, Midland and Mount Pleasant. Mooresville and Huntersville projects start with a walkthrough request.",
+          "links": [
+            {
+              "href": "/charlotte",
+              "label": "Charlotte service areas"
+            },
+            {
+              "href": "/charlotte/concord-kannapolis",
+              "label": "Concord and Kannapolis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Estimates and pricing",
+      "faqs": [
+        {
+          "question": "How do I get an estimate?",
+          "answer": "Call the office or send the contact form, and a DiFiore project specialist will acknowledge your request the same day.",
+          "detail": "A follow-up call confirms scope, timeline and whether a site visit is needed. An on-site walkthrough verifies conditions before you receive a formal written quote.",
+          "links": [
+            {
+              "href": "/contact",
+              "label": "Contact DiFiore Builders"
+            }
+          ]
+        },
+        {
+          "question": "Is the online project calculator a quote?",
+          "answer": "No. The project calculator gives a rough planning range, not a quote.",
+          "detail": "A final quote requires a site visit to check structure, utilities and permits.",
+          "links": [
+            {
+              "href": "/project-calculator",
+              "label": "Open the project calculator"
+            }
+          ]
+        },
+        {
+          "question": "How is the price for my project set?",
+          "answer": "Pricing, schedule and next steps are laid out before work starts, and the work is done at an agreed-upon price."
+        },
+        {
+          "question": "What phone number should I call?",
+          "answer": "Call {{phone}} for projects in Pennsylvania and Delaware, or {{charlottePhone}} for projects in the Charlotte, NC area.",
+          "detail": "The office is at {{street}}, {{city}}, {{region}} {{zip}}."
+        }
+      ]
+    },
+    {
+      "heading": "Planning your project",
+      "faqs": [
+        {
+          "question": "Do you handle permits and inspections?",
+          "answer": "Yes. DiFiore Builders coordinates permit requirements and inspections for roofing, structural changes, additions and interior remodels.",
+          "detail": "HOA and permit requirements are reviewed when we confirm the scope."
+        },
+        {
+          "question": "How soon can my project start?",
+          "answer": "Projects begin once scope, selections and permit timing are confirmed, and you get a realistic schedule before work starts."
+        },
+        {
+          "question": "Can you work with my designer?",
+          "answer": "Yes. DiFiore Builders can work with your designer or help guide planning and selections in-house."
+        },
+        {
+          "question": "Do you explain warranty coverage?",
+          "answer": "Yes. Product warranty options and workmanship expectations are reviewed during planning so you know what is covered."
+        }
+      ]
+    }
+  ]
+}
