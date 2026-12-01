@@ -3,9 +3,12 @@
 This file is for the AI tool Matt DiFiore uses to edit www.difiorebuilders.com. Read it before changing anything.
 
 ## How changes go live
-- Work on the `client-edits` branch only. Never push to `main`, never force-push, never create other branches.
-- Every push to `client-edits` builds a Vercel preview. Revvit reviews it and merges to `main` to publish.
+- Commit straight to `main`. Every push to `main` goes live on www.difiorebuilders.com in about a minute.
+  Nobody reviews it first, so double-check the change before you push.
+- Never force-push, never rewrite history, never delete branches. Git history is how changes get undone.
 - Keep each change small: one request, one commit, with a plain-English commit message ("Update roofing page intro").
+- If the Vercel build fails, the site keeps showing the last good version. Fix or revert your commit.
+- To undo a change, revert its commit (`git revert`), which adds a new commit. Don't reset or force-push.
 
 ## Where the content lives
 **The home page is edited in the page editor at www.difiorebuilders.com/edit, not in files.** If Matt asks
@@ -19,7 +22,7 @@ Everything else: most editable text is in `content/*.json`. Edit these first.
 | Before & After gallery | `content/before-after.json` |
 | Our Projects page cards | `content/projects.json` |
 | FAQ (use `{{phone}}` / `{{charlottePhone}}` for phone numbers) | `content/faq.json` |
-| Phone numbers and address | `content/business.json` (needs Revvit's OK) |
+| Phone numbers and address | `content/business.json` (confirm with Matt first) |
 
 Not in content files yet (edit the visible text only, leave the code around it as is):
 
@@ -39,7 +42,7 @@ Keep JSON valid: same keys, double quotes, no trailing commas.
 - SEO and schema files: `src/lib/seo/`, `src/app/sitemap.ts`, `src/app/robots.ts`, metadata/`title`/`description` blocks
 - API routes in `src/app/api/` and the estimator/calculator logic
 
-## Needs Revvit's OK first (say so in the commit message)
+## Ask Matt to confirm first (he owns the site)
 - Prices or cost figures
 - Phone numbers, address, email (`src/lib/seo/constants.ts`)
 - New pages or deleting pages
