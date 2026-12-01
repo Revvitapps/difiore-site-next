@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import Link from "next/link";
-import PillarsSection from "@/components/home/PillarsSection";
-import AboutSection from "@/components/home/AboutSection";
-import ServicesIntro from "@/components/ServicesIntro";
-import Services from "@/components/Services";
-import HomeContactSection from "@/components/HomeContactSection";
-import LazyReviews from "@/components/home/LazyReviews";
+import { Render } from "@puckeditor/core/rsc";
+import { editorConfig, type HomeData } from "@/lib/editor/config";
+import { homeDefault } from "@/lib/editor/home-default";
+import { loadPage } from "@/site-editor/store";
 import { CANONICAL_NAP, RSS_ALTERNATE, SITE_URL } from "@/lib/seo/constants";
 import { withSocialMeta } from "@/lib/seo/metadata";
+
+// Sections come from the page editor (/edit). Publishing refreshes the page at once;
+// this is only the fallback refresh.
+export const revalidate = 300;
 
 export const metadata: Metadata = withSocialMeta({
   title: "Remodeling & Roofing in Chadds Ford, PA | DiFiore Builders",
@@ -61,48 +61,14 @@ const websiteJsonLd = {
 const localBusinessJson = JSON.stringify(localBusinessJsonLd);
 const websiteJson = JSON.stringify(websiteJsonLd);
 
-export default function Page() {
+export default async function Page() {
+  const data = await loadPage("home", homeDefault);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: localBusinessJson }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: websiteJson }} />
-      <Hero />
-      <section className="mt-16 mb-16 md:mt-24 md:mb-24">
-        <PillarsSection />
-      </section>
-      <section className="mt-8 md:mt-12">
-        <AboutSection />
-      </section>
-      <ServicesIntro />
-      <Services />
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="rounded-2xl border border-white/10 bg-zinc-900/45 p-6 md:p-8">
-          <h2 className="text-2xl font-semibold text-white md:text-3xl">Service Areas We Prioritize</h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-            We actively serve Chadds Ford, Glen Mills, West Chester, and Wilmington, DE with roofing and siding,
-            kitchen and bath remodeling, additions, basement finishing, and general construction.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/service-areas" className="rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-900 hover:bg-amber-300">
-              Explore all service areas
-            </Link>
-            <Link href="/chadds-ford" className="rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">
-              Chadds Ford
-            </Link>
-            <Link href="/glen-mills" className="rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">
-              Glen Mills
-            </Link>
-            <Link href="/west-chester" className="rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">
-              West Chester
-            </Link>
-            <Link href="/wilmington-de" className="rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">
-              Wilmington, DE
-            </Link>
-          </div>
-        </div>
-      </section>
-      <LazyReviews />
-      <HomeContactSection />
+      <Render config={editorConfig} data={data as HomeData} />
     </>
   );
 }

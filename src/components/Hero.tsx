@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { heroBackground } from "@/lib/theme";
@@ -19,9 +19,25 @@ function splitQuote(quote: string): [string, string] {
   return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
 }
 
-export default function Hero() {
+export type HeroButton = { label: string; href: string; style: string };
+export type HeroProps = {
+  /** Text props can arrive as inline-edit nodes inside the page editor. */
+  headline?: ReactNode;
+  quote?: string;
+  subline?: ReactNode;
+  buttons?: HeroButton[];
+  image?: string;
+};
+
+export default function Hero({
+  headline = hero.headline,
+  quote = hero.quote,
+  subline = hero.subline,
+  buttons = hero.buttons,
+  image,
+}: HeroProps = {}) {
   const heroBg = heroBackground;
-  const [quoteStart, quoteEnd] = splitQuote(hero.quote);
+  const [quoteStart, quoteEnd] = splitQuote(quote);
 
   return (
     <section
@@ -39,7 +55,7 @@ export default function Hero() {
         <div className="relative h-full w-full">
           <div className="h-full w-full max-w-full overflow-hidden">
             <Image
-              src={heroBg.imageSrc}
+              src={image || heroBg.imageSrc}
               alt="Exterior renovation by DiFiore Builders"
               priority
               width={1200}
@@ -66,11 +82,11 @@ export default function Hero() {
               Remodeling &amp; Roofing in Chadds Ford, PA
             </h1>
             <p className="font-serif text-[clamp(40px,6vw,72px)] font-black leading-[1.04] tracking-tight text-white drop-shadow-[0_3px_12px_rgba(0,0,0,.45)]">
-              {hero.headline}
+              {headline}
             </p>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4 sm:mt-12 sm:gap-5">
-              {hero.buttons.map((button) => (
+              {buttons.map((button) => (
                 <Link
                   key={button.href + button.label}
                   href={button.href}
@@ -88,7 +104,7 @@ export default function Hero() {
               Call now {business.phoneDisplay}
             </a>
             <p className="mt-5 mx-auto max-w-[680px] text-[17px] font-bold leading-relaxed text-white/90 sm:text-[20px]">
-              {hero.subline}
+              {subline}
             </p>
             <TrustedBadges compact className="pt-12" />
           </div>

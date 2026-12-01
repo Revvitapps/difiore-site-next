@@ -83,3 +83,6 @@ tmp-email.html
 /scripts/send-test-email.ts
 /src/app/api/send-email/
 /.github/workflows/csv-email.yml
+
+# Page editor local-dev storage
+.content/
