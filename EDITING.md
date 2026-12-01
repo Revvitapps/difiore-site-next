@@ -8,12 +8,14 @@ This file is for the AI tool Matt DiFiore uses to edit www.difiorebuilders.com. 
 - Keep each change small: one request, one commit, with a plain-English commit message ("Update roofing page intro").
 
 ## Where the content lives
-Most editable text is in `content/*.json` (the same files the /admin editor changes). Edit these first.
+**The home page is edited in the page editor at www.difiorebuilders.com/edit, not in files.** If Matt asks
+to change the home page, tell him to open /edit (sign in with his email). Changing `content/home-hero.json`
+or `content/home-services.json` will not change the live home page.
+
+Everything else: most editable text is in `content/*.json`. Edit these first.
 
 | What | File |
 |---|---|
-| Home page top: headline, quote, buttons | `content/home-hero.json` |
-| Home page service sections (titles, tags, bullets, photos) | `content/home-services.json` |
 | Before & After gallery | `content/before-after.json` |
 | Our Projects page cards | `content/projects.json` |
 | FAQ (use `{{phone}}` / `{{charlottePhone}}` for phone numbers) | `content/faq.json` |
