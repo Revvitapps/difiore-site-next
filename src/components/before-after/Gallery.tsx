@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { beforeAfter } from "@/lib/content";
 
 type GalleryPair = {
   title: string;
@@ -15,72 +16,7 @@ type GalleryPair = {
   after: { src: string; alt: string };
 };
 
-const PAIRS: GalleryPair[] = [
-  {
-    title: "Kitchen modernization",
-    serviceHref: "/services/kitchens-bathrooms",
-    serviceLabel: "Kitchens & Bathrooms",
-    challenge: "Outdated finishes and poor workflow in a frequently used kitchen.",
-    scope: "Cabinet, surface, lighting, and fixture updates with coordinated finishes.",
-    result: "A brighter, more functional kitchen designed for daily use and resale value.",
-    before: {
-      src: "/difiore-os-before-bl.jpeg",
-      alt: "Kitchen before renovation with dated finishes",
-    },
-    after: {
-      src: "/difiore-os-after-bl.jpeg",
-      alt: "Kitchen after renovation with updated cabinetry and lighting",
-    },
-  },
-  {
-    title: "Second-story addition",
-    serviceHref: "/services/additions-basements",
-    serviceLabel: "Additions & Basements",
-    challenge: "Homeowners needed significant extra square footage without moving.",
-    scope: "Structural planning, framing, exterior tie-in, and finish carpentry.",
-    result: "A seamless addition that matches the original home profile and flow.",
-    before: {
-      src: "/difiore-os-before-br-front.jpeg",
-      alt: "Home exterior before addition",
-    },
-    after: {
-      src: "/difiore-services-additions-secondstory2.jpeg",
-      alt: "Home exterior after second-story addition",
-    },
-  },
-  {
-    title: "Bathroom upgrade",
-    serviceHref: "/services/kitchens-bathrooms",
-    serviceLabel: "Kitchens & Bathrooms",
-    challenge: "Older bathroom materials and low-performing fixtures.",
-    scope: "Demolition, waterproofing, fixture replacement, and finish installation.",
-    result: "A durable, cleaner-lined bathroom with improved comfort and maintenance.",
-    before: {
-      src: "/difiore-services -bathroom-shower1.JPG",
-      alt: "Bathroom before remodel",
-    },
-    after: {
-      src: "/difiore-services-kitchen-darkwood-stainless-appoliances.JPG",
-      alt: "Bathroom remodel with tile and glass shower",
-    },
-  },
-  {
-    title: "Basement transformation",
-    serviceHref: "/services/additions-basements",
-    serviceLabel: "Additions & Basements",
-    challenge: "Unfinished lower level with limited usable living space.",
-    scope: "Framing, insulation, electrical, drywall, and full interior finishing.",
-    result: "A warm, livable family room that added practical daily-use space.",
-    before: {
-      src: "/difiore-services-showcase-additions-playroom1.webp",
-      alt: "Basement before finishing",
-    },
-    after: {
-      src: "/difiore-services-showcase-additions-familyroom-1.webp",
-      alt: "Finished basement with seating area",
-    },
-  },
-];
+const PAIRS: GalleryPair[] = beforeAfter.pairs;
 
 export default function BeforeAfterGallery() {
   const prefersReducedMotion = useReducedMotion();

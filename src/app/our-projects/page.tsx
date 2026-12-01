@@ -3,13 +3,15 @@ import Link from "next/link";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { SITE_URL } from "@/lib/seo/constants";
 import { breadcrumbSchema } from "@/lib/seo/schema";
+import { withSocialMeta } from "@/lib/seo/metadata";
+import { projects } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocialMeta({
   title: "Our Projects | Remodeling and Exterior Work by DiFiore Builders",
   description:
     "Browse featured DiFiore Builders projects across roofing, kitchens, bathrooms, additions, basements, and general construction.",
   alternates: { canonical: `${SITE_URL}/our-projects` },
-};
+});
 
 export default function Page() {
   const breadcrumb = breadcrumbSchema([
@@ -30,36 +32,7 @@ export default function Page() {
         </header>
 
         <section className="mt-10 grid gap-5 md:grid-cols-2">
-          {[
-            {
-              title: "Roofing & Siding Upgrades",
-              challenge: "Aging exterior systems with recurring weather-related issues.",
-              scope: "Tear-off, envelope details, siding replacement, and trim coordination.",
-              result: "Improved weather protection and cleaner curb appeal with one coordinated crew.",
-              href: "/services/roofing-siding",
-            },
-            {
-              title: "Kitchen & Bathroom Remodels",
-              challenge: "Outdated layouts and low-function spaces.",
-              scope: "Design-forward planning, utility upgrades, finishes, and fixture installation.",
-              result: "Daily-use spaces that feel modern, functional, and easier to maintain.",
-              href: "/services/kitchens-bathrooms",
-            },
-            {
-              title: "Additions & Basement Build-Outs",
-              challenge: "Families needing more usable square footage without relocating.",
-              scope: "Structural planning, framing, utility integration, and finished interiors.",
-              result: "New livable space that blends with the existing home.",
-              href: "/services/additions-basements",
-            },
-            {
-              title: "New Builds & General Construction",
-              challenge: "Complex schedules, inspections, and trade coordination.",
-              scope: "Project management from envelope and framing through final punch list.",
-              result: "Clear communication, predictable sequencing, and quality control through completion.",
-              href: "/services/new-builds-gc",
-            },
-          ].map((project) => (
+          {projects.projects.map((project) => (
             <article key={project.title} className="rounded-2xl border border-white/10 bg-zinc-900/45 p-6">
               <h2 className="text-xl font-semibold text-white">{project.title}</h2>
               <p className="mt-3 text-sm text-zinc-300">

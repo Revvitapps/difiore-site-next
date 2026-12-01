@@ -1,13 +1,15 @@
 export const SITE_URL = "https://www.difiorebuilders.com";
 export const BUSINESS_NAME = "DiFiore Builders";
 
+import business from "../../../content/business.json";
+
 export const CANONICAL_NAP = {
-  phoneDisplay: "(610) 358-5433",
-  phoneE164: "+16103585433",
-  streetAddress: "20 Whitetail Dr",
-  city: "Chadds Ford",
-  region: "PA",
-  postalCode: "19317",
+  phoneDisplay: business.phoneDisplay,
+  phoneE164: business.phoneE164,
+  streetAddress: business.streetAddress,
+  city: business.city,
+  region: business.region,
+  postalCode: business.postalCode,
   country: "US",
 };
 
