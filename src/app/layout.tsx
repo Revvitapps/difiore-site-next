@@ -13,7 +13,15 @@ import { DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // Search Console ownership for difiorebuilders@gmail.com (URL-prefix property). Keep it, or the property unverifies.
-  verification: { google: "WALc55TF2LLqz5pP2g3Oj5VsEsFWXufdaaymbU99WVs" },
+  // Google tag verifies the Search Console property; keep it. The Bing tag (msvalidate.01) comes from
+  // NEXT_PUBLIC_BING_SITE_VERIFICATION once set in Vercel: verifying Bing by tag lets IndexNow pings through
+  // (they return 403 "UserForbiddedToAccessSite" while Bing only knows the site through the Search Console import).
+  verification: {
+    google: "WALc55TF2LLqz5pP2g3Oj5VsEsFWXufdaaymbU99WVs",
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   title: {
     default: "DiFiore Builders | Home Remodeling and General Contractor in Chadds Ford, PA",
     template: "%s",
