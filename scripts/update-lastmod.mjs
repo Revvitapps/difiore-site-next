@@ -9,6 +9,7 @@ import { join, relative, sep } from "node:path";
 
 const APP = "src/app";
 const LOCAL_DATA = "src/lib/seo/localPages.ts";
+const LOCAL_DETAILS = "src/lib/seo/localDetails.ts";
 const OUT = "src/lib/seo/lastModified.json";
 
 function gitDate(paths) {
@@ -34,8 +35,8 @@ for (const file of pageFiles(APP)) {
 // Generated pages: content comes from the shared template plus localPages.ts.
 const { CITY_PAGES, CITY_SERVICE_COMBINATIONS } = await import("../src/lib/seo/localPages.ts").catch(() => ({}));
 if (CITY_PAGES && CITY_SERVICE_COMBINATIONS) {
-  const cityDate = gitDate([join(APP, "[city]/page.tsx"), LOCAL_DATA]);
-  const serviceDate = gitDate([join(APP, "[city]/[service]/page.tsx"), LOCAL_DATA]);
+  const cityDate = gitDate([join(APP, "[city]/page.tsx"), LOCAL_DATA, LOCAL_DETAILS]);
+  const serviceDate = gitDate([join(APP, "[city]/[service]/page.tsx"), LOCAL_DATA, LOCAL_DETAILS]);
   for (const slug of Object.keys(CITY_PAGES)) result[`/${slug}`] = cityDate;
   for (const { city, service } of CITY_SERVICE_COMBINATIONS) result[`/${city}/${service}`] = serviceDate;
 } else if (!existsSync(LOCAL_DATA)) {
