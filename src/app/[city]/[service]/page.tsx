@@ -10,6 +10,7 @@ import {
   LOCAL_SERVICES,
   LocalServiceSlug,
 } from "@/lib/seo/localPages";
+import { CITY_SERVICE_DETAILS, LOCAL_SOURCES } from "@/lib/seo/localDetails";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo/schema";
 import { withSocialMeta } from "@/lib/seo/metadata";
 
@@ -68,7 +69,9 @@ export default async function CityServicePage({ params }: Props) {
     areaServed: [`${cityConfig.name}, ${cityConfig.stateLabel}`],
   });
 
-  const faqLd = faqSchema(serviceConfig.faq);
+  const detail = CITY_SERVICE_DETAILS[cityConfig.slug][serviceConfig.slug];
+  const faqEntries = [...detail.faq, ...serviceConfig.faq];
+  const faqLd = faqSchema(faqEntries);
 
   return (
     <>
@@ -82,10 +85,7 @@ export default async function CityServicePage({ params }: Props) {
             {serviceConfig.name} in {cityConfig.name}, {cityConfig.stateLabel}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-zinc-300">{serviceConfig.shortDescription}</p>
-          <p className="mt-3 text-base leading-relaxed text-zinc-400">
-            {cityConfig.intro} For {serviceConfig.name.toLowerCase()} projects, we start with scope clarity, document
-            assumptions, and keep each milestone visible so homeowners can make confident decisions.
-          </p>
+          <p className="mt-3 text-base leading-relaxed text-zinc-400">{detail.lead}</p>
         </header>
 
         <section className="mt-10 grid gap-6 md:grid-cols-3">
@@ -103,13 +103,30 @@ export default async function CityServicePage({ params }: Props) {
         <section className="mt-10 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
           <h2 className="text-2xl font-semibold text-white">Frequently asked by homeowners in {cityConfig.name}</h2>
           <dl className="mt-4 space-y-4">
-            {serviceConfig.faq.map((entry) => (
+            {faqEntries.map((entry) => (
               <div key={entry.question}>
                 <dt className="font-semibold text-white">{entry.question}</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-zinc-300">{entry.answer}</dd>
               </div>
             ))}
           </dl>
+          <div className="mt-6 border-t border-white/10 pt-4">
+            <h3 className="text-sm font-semibold text-zinc-300">Local sources</h3>
+            <ul className="mt-2 space-y-1 text-sm text-zinc-400">
+              {detail.sources.map((key) => (
+                <li key={key}>
+                  <a
+                    href={LOCAL_SOURCES[key].href}
+                    className="underline decoration-white/30 underline-offset-2 hover:text-white"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {LOCAL_SOURCES[key].label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className="mt-10 rounded-2xl border border-white/10 bg-zinc-900/45 p-6">

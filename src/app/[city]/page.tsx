@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { SITE_URL } from "@/lib/seo/constants";
+import { CITY_HUB_DETAILS, LOCAL_SOURCES } from "@/lib/seo/localDetails";
 import { CITY_PAGES, CITY_SERVICE_COMBINATIONS, CitySlug, LOCAL_SERVICES } from "@/lib/seo/localPages";
 import { breadcrumbSchema, localBusinessSchema } from "@/lib/seo/schema";
 import { withSocialMeta } from "@/lib/seo/metadata";
@@ -40,6 +41,8 @@ export default async function CityHubPage({ params }: Props) {
   if (!cityConfig) {
     notFound();
   }
+
+  const hub = CITY_HUB_DETAILS[cityConfig.slug];
 
   const services = CITY_SERVICE_COMBINATIONS.filter((entry) => entry.city === cityConfig.slug).map(
     (entry) => LOCAL_SERVICES[entry.service],
@@ -98,6 +101,34 @@ export default async function CityHubPage({ params }: Props) {
             </article>
           ))}
         </div>
+
+        <section className="mt-12 rounded-2xl border border-white/10 bg-zinc-900/45 p-6">
+          <h2 className="text-2xl font-semibold text-white">{hub.heading}</h2>
+          <ul className="mt-4 space-y-3 text-base leading-relaxed text-zinc-300">
+            {hub.points.map((point) => (
+              <li key={point} className="flex gap-3">
+                <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-amber-300" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-zinc-400">
+            Sources:{" "}
+            {hub.sources.map((key, i) => (
+              <span key={key}>
+                {i > 0 ? "; " : ""}
+                <a
+                  href={LOCAL_SOURCES[key].href}
+                  className="underline decoration-white/30 underline-offset-2 hover:text-white"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {LOCAL_SOURCES[key].label}
+                </a>
+              </span>
+            ))}
+          </p>
+        </section>
 
         <section className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
           <h2 className="text-2xl font-semibold text-white">
